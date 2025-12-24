@@ -1,0 +1,436 @@
+/* ==================== CUSTOM STYLES FOR MATHLEARN ==================== */
+
+/* ========== Smooth Scrolling Behavior ========== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ========== Custom Scrollbar Styles ========== */
+
+/* Scrollbar Width */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+/* Scrollbar Track (Background) */
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Scrollbar Thumb (The draggable part) - Light Mode */
+::-webkit-scrollbar-thumb {
+    background: #d1dcd5;
+    border-radius: 6px;
+}
+
+/* Scrollbar Thumb on Hover - Light Mode */
+::-webkit-scrollbar-thumb:hover {
+    background: #38e07b;
+}
+
+/* Scrollbar Thumb - Dark Mode */
+.dark ::-webkit-scrollbar-thumb {
+    background: #264532;
+}
+
+/* ========== Additional Custom Styles ========== */
+
+/* ========== Graph Grid Background Pattern ========== */
+
+/* Apply grid directly to main content area - Light Mode (More Visible) */
+main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background-image: 
+        linear-gradient(rgba(56, 224, 123, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 224, 123, 0.25) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Grid background for dark mode */
+.dark main::before {
+    background-image: 
+        linear-gradient(rgba(56, 224, 123, 0.12) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(56, 224, 123, 0.12) 2px, transparent 2px);
+}
+
+/* Ensure content inside main is above the grid */
+main > div {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== Dark Mode Toggle Icon Animation ========== */
+
+/* Smooth transition for the dark mode icon */
+#darkModeToggle span {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+}
+
+/* Rotate animation when clicked */
+#darkModeToggle.toggling span {
+    transform: rotate(360deg);
+}
+
+/* ========== Animated Hamburger Menu Icon ========== */
+
+/* SVG Icon transition */
+#menuToggleIcon {
+    transition: transform 500ms ease-in-out;
+}
+
+/* Animated top path (morphs to create X) */
+#menuTopPath {
+    stroke-dasharray: 12 63;
+    stroke-dashoffset: 0;
+    transition: stroke-dasharray 500ms ease-in-out, 
+                stroke-dashoffset 500ms ease-in-out;
+}
+
+/* Bottom path stays visible */
+#menuBottomPath {
+    transition: opacity 500ms ease-in-out;
+}
+
+/* When menu is open - rotate and morph the hamburger into X */
+#menuToggleIcon.menu-open {
+    transform: rotate(-45deg);
+}
+
+#menuTopPath.menu-open {
+    stroke-dasharray: 20 300;
+    stroke-dashoffset: -32.42px;
+}
+
+/* ==================== FOOTER STYLES ==================== */
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  background: linear-gradient(135deg, #0d1813 0%, #122118 25%, #1a2d20 50%, #122118 75%, #0f1a15 100%);
+  border-top: 2px solid #264532;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle geometric background pattern */
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(56, 224, 123, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(56, 224, 123, 0.04) 0%, transparent 50%),
+    linear-gradient(rgba(38, 69, 50, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 69, 50, 0.05) 1px, transparent 1px);
+  background-size: 
+    800px 800px,
+    600px 600px,
+    40px 40px,
+    40px 40px;
+  background-position:
+    0% 0%,
+    100% 100%,
+    0 0,
+    0 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+footer > * {
+  position: relative;
+  z-index: 1;
+}
+
+footer .container {
+  padding: 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  height: 100%;
+  gap: 4rem;
+}
+
+footer .container .profile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 25%;
+}
+
+footer .container .link-container {
+  width: 70%;
+  display: flex;
+  gap: 4rem;
+}
+
+footer .container .link-container .information,
+footer .container .link-container .resource,
+footer .container .link-container .navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 30%;
+}
+
+footer .container .profile .logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+footer .container .profile .logo img {
+  width: 50px;
+  height: 50px;
+}
+
+footer .container .profile .logo a {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+footer .container .profile p {
+  font-weight: 400;
+  margin-bottom: 8px;
+  color: #96c5a9;
+}
+
+footer .container .profile .social-media-container {
+  display: flex;
+  gap: 8px;
+}
+
+footer .container .profile .social-media-container .social-media {
+  cursor: pointer;
+  width: 35px;
+  height: 35px;
+  padding: 6px;
+  border-radius: 50%;
+  background-color: #1b3124;
+  transition: transform 1s linear;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+footer .container .profile .social-media-container .social-media i {
+  color: #fff;
+  font-size: 20px;
+}
+
+footer .container .profile .social-media-container .social-media:hover {
+  transform: rotateY(360deg);
+  background-color: #264532;
+}
+
+footer .container .link-container .information h1,
+footer .container .link-container .resource h1,
+footer .container .link-container .navigation h1 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+  height: 50px;
+  display: flex;
+  align-items: center;
+}
+
+footer .container .link-container .information ul,
+footer .container .link-container .resource ul,
+footer .container .link-container .navigation ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+footer .container .link-container .information ul li,
+footer .container .link-container .resource ul li,
+footer .container .link-container .navigation ul li {
+  cursor: pointer;
+  list-style: none;
+}
+
+footer .container .link-container .information ul li::after,
+footer .container .link-container .resource ul li::after,
+footer .container .link-container .navigation ul li::after {
+  content: "";
+  display: block;
+  border-bottom: 3px solid #38e07b;
+  width: 40%;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s linear;
+  margin-top: 4px;
+}
+
+footer .container .link-container .information ul li:hover::after,
+footer .container .link-container .resource ul li:hover::after,
+footer .container .link-container .navigation ul li:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 0.6s linear;
+}
+
+footer .container .link-container .information ul li a,
+footer .container .link-container .resource ul li a,
+footer .container .link-container .navigation ul li a {
+  color: #96c5a9;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer .container .link-container .information ul li a:hover,
+footer .container .link-container .resource ul li a:hover,
+footer .container .link-container .navigation ul li a:hover {
+  color: #fff;
+}
+
+/* Footer Bottom Section */
+footer .footer-bottom {
+  width: 100%;
+  border-top: 1px solid #264532;
+  padding: 2rem 4rem;
+}
+
+footer .footer-bottom-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+footer .footer-bottom-content .flex {
+  display: flex;
+}
+
+footer .footer-bottom-content .items-center {
+  align-items: center;
+}
+
+footer .footer-bottom-content .gap-2 {
+  gap: 0.5rem;
+}
+
+footer .footer-bottom-content .font-bold {
+  font-weight: bold;
+  color: #fff;
+}
+
+footer .footer-bottom-content .text-primary {
+  color: #38e07b;
+}
+
+footer .footer-bottom-content p {
+  font-size: 0.875rem;
+  color: #96c5a9;
+}
+
+@media screen and (max-width: 1536px) {
+  footer .container {
+    gap: 2rem;
+  }
+  footer .container .link-container {
+    gap: 2rem;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  footer .container .link-container .information ul li::after,
+  footer .container .link-container .resource ul li::after,
+  footer .container .link-container .navigation ul li::after {
+    width: 60%;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  footer .container {
+    padding: 1rem 2rem;
+  }
+  footer .container .profile {
+    width: 50%;
+  }
+  footer .container .link-container {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  footer .container .link-container .information ul li::after,
+  footer .container .link-container .resource ul li::after,
+  footer .container .link-container .navigation ul li::after {
+    width: 100%;
+  }
+  
+  footer .footer-bottom {
+    padding: 1.5rem 2rem;
+  }
+}
+
+@media screen and (max-width: 610px) {
+  footer .container .profile,
+  footer .container .link-container {
+    width: 100%;
+  }
+
+  footer .container .link-container .information,
+  footer .container .link-container .resource,
+  footer .container .link-container .navigation {
+    width: 30%;
+  }
+}
+
+/* ==================== SEARCH & NOTES CUSTOM STYLES ==================== */
+
+/* Search Results Styles */
+#searchResults .search-result-item {
+    padding: 1rem;
+    border-bottom: 1px solid #e0e7e3;
+    transition: background-color 0.2s;
+}
+
+.dark #searchResults .search-result-item {
+    border-bottom-color: #264532;
+}
+
+#searchResults .search-result-item:hover {
+    background-color: rgba(56, 224, 123, 0.05);
+}
+
+#searchResults .search-result-item:last-child {
+    border-bottom: none;
+}
+
+/* Floating Notes Button Animation */
+@keyframes pulse-shadow {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(56, 224, 123, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(56, 224, 123, 0);
+    }
+}
+
+#floatingNotesBtn {
+    animation: pulse-shadow 2s infinite;
+}
+
+
+@media screen and (max-width: 450px) {
+  footer .container .link-container .information,
+  footer .container .link-container .resource,
+  footer .container .link-container .navigation {
+    width: 50%;
+  }
+}

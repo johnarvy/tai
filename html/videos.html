@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link rel="icon" type="image/png" href="../images/favicon.png"/>
+    <title>Video Tutorials - MathLearn</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#38e07b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122118",
+                        "card-dark": "#1b3124",
+                        "card-light": "#ffffff",
+                        "text-main-dark": "#ffffff",
+                        "text-main-light": "#122118",
+                        "text-sub-dark": "#96c5a9",
+                        "text-sub-light": "#4a6c58",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../css/styles.css"/>
+    <link rel="stylesheet" href="../css/videos.css"/>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark transition-colors duration-300">
+    <div class="flex flex-col min-h-screen">
+        
+        <!-- ==================== TOP NAVIGATION BAR ==================== -->
+        <header class="sticky top-0 w-full h-20 border-b border-[#e0e7e3] dark:border-[#264532] bg-white/90 backdrop-blur-md dark:bg-[#122118]/90 flex items-center justify-between px-8 z-50 shrink-0 transition-colors duration-300">
+            
+            <!-- Logo Section -->
+            <div class="flex items-center gap-4">
+                <div class="size-10 text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-4xl">calculate</span>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight text-text-main-light dark:text-white">MathLearn</h2>
+            </div>
+            
+            <!-- Right Side Actions -->
+            <div class="flex items-center gap-4">
+                <!-- Search Bar -->
+                <div class="relative hidden lg:block">
+                    <input type="text" id="searchInput" placeholder="Search topics..." 
+                           class="w-64 h-10 pl-10 pr-4 rounded-full bg-[#e0e7e3] dark:bg-[#264532] text-sm focus:outline-none focus:ring-2 focus:ring-primary transition-all" />
+                    <span class="material-symbols-outlined absolute left-3 top-2 text-text-sub-light dark:text-text-sub-dark text-xl">search</span>
+                    <div id="searchResults" class="hidden absolute top-12 left-0 right-0 bg-white dark:bg-[#1b3124] border border-[#e0e7e3] dark:border-[#264532] rounded-xl shadow-xl max-h-96 overflow-y-auto z-50"></div>
+                </div>
+                
+                <!-- Navigation Links (Desktop) -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-xl font-semibold hover:text-primary transition-colors" href="../index.html">Home</a>
+                    <a class="text-xl font-semibold hover:text-primary transition-colors" href="modules.html">Modules</a>
+                    <a class="text-xl font-semibold hover:text-primary transition-colors" href="quizzes.html">Quizzes</a>
+                    <a class="text-xl font-semibold text-primary transition-colors" href="videos.html">Video Tutorials</a>
+                </nav>
+                
+                <!-- Dark Mode Toggle Button -->
+                <button id="darkModeToggle" class="relative flex items-center justify-center size-10 rounded-full bg-[#e0e7e3] dark:bg-[#264532] hover:bg-primary/20 transition-colors group">
+                    <span class="material-symbols-outlined text-text-main-light dark:text-white group-hover:text-primary transition-colors">dark_mode</span>
+                </button>
+                
+                <!-- Mobile Menu Hamburger Icon (Animated) -->
+                <button id="mobileMenuToggle" class="md:hidden flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors">
+                    <svg id="menuToggleIcon" class="size-8 text-text-main-light dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 32 32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path id="menuTopPath" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"/>
+                        <path d="M7 16 27 16"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+        
+        <!-- ==================== MOBILE MENU BACKDROP (OVERLAY) ==================== -->
+        <div id="mobileMenuBackdrop" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden transition-opacity duration-300"></div>
+        
+        <!-- ==================== MOBILE MENU (SIDE DRAWER) ==================== -->
+        <div id="mobileMenu" class="fixed top-0 right-0 h-full w-[280px] bg-white dark:bg-[#122118] border-l border-[#e0e7e3] dark:border-[#264532] shadow-2xl z-50 md:hidden transform translate-x-full transition-transform duration-300 ease-in-out">
+            <!-- Mobile Menu Header -->
+            <div class="flex items-center justify-between px-6 py-5 border-b border-[#e0e7e3] dark:border-[#264532]">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-2xl">calculate</span>
+                    <h3 class="text-lg font-bold text-text-main-light dark:text-white">Menu</h3>
+                </div>
+                <button id="closeMobileMenu" class="size-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Navigation Links -->
+            <nav class="flex flex-col p-6 gap-2">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors" href="../index.html">
+                    <span class="material-symbols-outlined text-2xl">home</span>
+                    <span class="text-lg font-semibold">Home</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors" href="modules.html">
+                    <span class="material-symbols-outlined text-2xl">menu_book</span>
+                    <span class="text-lg font-semibold">Modules</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors" href="quizzes.html">
+                    <span class="material-symbols-outlined text-2xl">quiz</span>
+                    <span class="text-lg font-semibold">Quizzes</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary transition-colors" href="videos.html">
+                    <span class="material-symbols-outlined text-2xl">play_circle</span>
+                    <span class="text-lg font-semibold">Video Tutorials</span>
+                </a>
+            </nav>
+        </div>
+        
+        <!-- ==================== NOTES MODAL ==================== -->
+        <div id="notesModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-[#1b3124] rounded-2xl p-6 w-full max-w-3xl border border-[#e0e7e3] dark:border-[#264532] shadow-2xl max-h-[80vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-text-main-light dark:text-white">My Notes</h3>
+                    <button id="closeNotes" class="size-8 rounded-full hover:bg-gray-100 dark:hover:bg-[#264532] flex items-center justify-center">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <div class="mb-4">
+                    <input type="text" id="noteTitle" placeholder="Note title..." class="w-full px-4 py-2 rounded-lg bg-[#e0e7e3] dark:bg-[#264532] mb-2 focus:outline-none focus:ring-2 focus:ring-primary" />
+                    <textarea id="noteContent" placeholder="Write your notes here..." rows="6" class="w-full px-4 py-2 rounded-lg bg-[#e0e7e3] dark:bg-[#264532] focus:outline-none focus:ring-2 focus:ring-primary resize-none"></textarea>
+                    <div class="flex gap-2 mt-2">
+                        <button id="saveNote" class="px-6 py-2 rounded-full bg-primary text-[#122118] font-bold hover:bg-[#2ec56b] transition-colors">
+                            Save Note
+                        </button>
+                        <button id="clearNote" class="px-6 py-2 rounded-full border border-[#e0e7e3] dark:border-[#264532] font-bold hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+                <div id="notesList" class="space-y-3">
+                    <p class="text-center text-text-sub-light dark:text-text-sub-dark py-4">No notes yet. Start taking notes!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== FLOATING NOTES BUTTON ==================== -->
+        <button id="floatingNotesBtn" class="fixed bottom-6 right-6 size-14 rounded-full bg-primary text-[#122118] shadow-2xl hover:scale-110 transition-transform z-40 flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl">note_add</span>
+        </button>
+        
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <main class="flex-1 w-full bg-white dark:bg-background-dark relative scroll-smooth">
+            <div class="max-w-[1600px] mx-auto px-4 py-6 md:px-6 md:py-8 flex flex-col gap-12 md:gap-20">
+                
+                <!-- ==================== PAGE HEADER ==================== -->
+                <section class="@container pt-8">
+                    <div class="flex flex-col gap-6 max-w-3xl">
+                        <!-- Page Title -->
+                        <div class="flex flex-col gap-4">
+                            <h1 class="text-5xl md:text-6xl font-black tracking-tight text-text-main-light dark:text-white">
+                                Video <span class="text-primary">Tutorials</span>
+                            </h1>
+                            <p class="text-xl text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                                Learn mathematics through engaging video lessons from top educators. Watch, practice, and master math concepts at your own pace!
+                            </p>
+                        </div>
+                        
+                        <!-- Filter Buttons -->
+                        <div class="flex flex-wrap gap-3 mt-4">
+                            <button class="video-filter-btn active px-6 py-2.5 rounded-full bg-primary text-[#122118] font-bold text-sm transition-all" data-category="all">
+                                All Videos
+                            </button>
+                            <button class="video-filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-category="algebra">
+                                Algebra
+                            </button>
+                            <button class="video-filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-category="geometry">
+                                Geometry
+                            </button>
+                            <button class="video-filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-category="calculus">
+                                Calculus
+                            </button>
+                            <button class="video-filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-category="statistics">
+                                Statistics
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- ==================== VIDEOS GRID ==================== -->
+                <section>
+                <!-- Videos Grid -->
+                <!-- ⭐ EDIT VIDEO CARD SIZE HERE:
+                     - Change grid-cols numbers to control cards per row:
+                       * grid-cols-1 = 1 card per row (mobile)
+                       * md:grid-cols-2 = 2 cards per row (tablet)
+                       * lg:grid-cols-3 = 3 cards per row (desktop)
+                       Example: lg:grid-cols-4 for 4 cards per row
+                     - Change gap-6 to control spacing between cards (gap-4, gap-8, etc.)
+                -->
+                <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    
+                    <!-- Video Card 1: Introduction to Algebra -->
+                    <div class="video-card bg-card-light dark:bg-card-dark rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl cursor-pointer" data-category="algebra" data-video="DWCl2dN6hpg">
+                        <div class="relative group">
+                            <!-- ⭐ EDIT VIDEO THUMBNAIL SIZE: Change h-48 to adjust image height
+                                 h-32 = 8rem (smaller), h-48 = 12rem (default), h-56 = 14rem, h-64 = 16rem (larger) -->
+                            <!-- ⭐ EDIT VIDEO ID: Change the YouTube video ID in the src URL (DWCl2dN6hpg)
+                                 and in data-video attribute above to link to different video -->
+                            <img src="https://img.youtube.com/vi/DWCl2dN6hpg/maxresdefault.jpg" alt="Algebra Introduction" class="w-full h-48 object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-4xl text-white">play_arrow</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm px-2 py-1 rounded text-white text-xs font-semibold">
+                                15:30
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <!-- ⭐ EDIT VIDEO TITLE: Change the text between <h3> tags -->
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">1 Pro vs 500 Hunters</h3>
+                            <!-- ⭐ EDIT VIDEO DESCRIPTION: Change the description text below -->
+                            <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3 line-clamp-2">
+                                Si mr.beast ay nag Minecraft
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-text-sub-light dark:text-text-sub-dark">
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">visibility</span>
+                                    <!-- ⭐ EDIT VIEW COUNT: Change the text here -->
+                                    13m views
+                                </span>
+                                <!-- ⭐ EDIT CHANNEL NAME: Change the text here -->
+                                <span>MrBeast Gaming</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 2: Solving Linear Equations -->
+                    <div class="video-card bg-card-light dark:bg-card-dark rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl cursor-pointer" data-category="algebra" data-video="bfr73oQXiHk">
+                        <div class="relative group">
+                            <img src="https://img.youtube.com/vi/bfr73oQXiHk/maxresdefault.jpg" alt="Linear Equations" class="w-full h-48 object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-4xl text-white">play_arrow</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm px-2 py-1 rounded text-white text-xs font-semibold">
+                                22:45
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">Solving Linear Equations Step by Step</h3>
+                            <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3 line-clamp-2">
+                                Master the techniques for solving one and two-variable linear equations with detailed examples.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-text-sub-light dark:text-text-sub-dark">
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">visibility</span>
+                                    89K views
+                                </span>
+                                <span>Khan Academy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 3: Geometry Basics -->
+                    <div class="video-card bg-card-light dark:bg-card-dark rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl cursor-pointer" data-category="geometry" data-video="oHg5SJYRHA0">
+                        <div class="relative group">
+                            <img src="https://img.youtube.com/vi/oHg5SJYRHA0/maxresdefault.jpg" alt="Geometry Basics" class="w-full h-48 object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-4xl text-white">play_arrow</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm px-2 py-1 rounded text-white text-xs font-semibold">
+                                18:20
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">Geometry Fundamentals - Shapes and Angles</h3>
+                            <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3 line-clamp-2">
+                                Explore basic geometric shapes, angles, and their properties with visual demonstrations.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-text-sub-light dark:text-text-sub-dark">
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">visibility</span>
+                                    156K views
+                                </span>
+                                <span>Khan Academy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 4: Pythagorean Theorem -->
+                    <div class="video-card bg-card-light dark:bg-card-dark rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl cursor-pointer" data-category="geometry" data-video="AA6RfgP-AHU">
+                        <div class="relative group">
+                            <img src="https://img.youtube.com/vi/AA6RfgP-AHU/maxresdefault.jpg" alt="Pythagorean Theorem" class="w-full h-48 object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-4xl text-white">play_arrow</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm px-2 py-1 rounded text-white text-xs font-semibold">
+                                12:15
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">Understanding the Pythagorean Theorem</h3>
+                            <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3 line-clamp-2">
+                                Learn how to apply the Pythagorean theorem to solve right triangle problems.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-text-sub-light dark:text-text-sub-dark">
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">visibility</span>
+                                    203K views
+                                </span>
+                                <span>Khan Academy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 5: Introduction to Calculus -->
+                    <div class="video-card bg-card-light dark:bg-card-dark rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl cursor-pointer" data-category="calculus" data-video="WUvTyaaNkzM">
+                        <div class="relative group">
+                            <img src="https://img.youtube.com/vi/WUvTyaaNkzM/maxresdefault.jpg" alt="Calculus Introduction" class="w-full h-48 object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-4xl text-white">play_arrow</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm px-2 py-1 rounded text-white text-xs font-semibold">
+                                28:40
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">Introduction to Calculus - Limits and Derivatives</h3>
+                            <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3 line-clamp-2">
+                                Get started with calculus by understanding limits, continuity, and basic derivatives.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-text-sub-light dark:text-text-sub-dark">
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">visibility</span>
+                                    178K views
+                                </span>
+                                <span>Khan Academy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 6: Derivatives Explained -->
+                    <div class="video-card bg-card-light dark:bg-card-dark rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl cursor-pointer" data-category="calculus" data-video="9vKqVkMQHKk">
+                        <div class="relative group">
+                            <img src="https://img.youtube.com/vi/9vKqVkMQHKk/maxresdefault.jpg" alt="Derivatives" class="w-full h-48 object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-4xl text-white">play_arrow</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm px-2 py-1 rounded text-white text-xs font-semibold">
+                                25:30
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">Derivatives - Power Rule and Chain Rule</h3>
+                            <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3 line-clamp-2">
+                                Master differentiation techniques including the power rule, product rule, and chain rule.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-text-sub-light dark:text-text-sub-dark">
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">visibility</span>
+                                    142K views
+                                </span>
+                                <span>Khan Academy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 7: Probability Basics -->
+                    <div class="video-card bg-card-light dark:bg-card-dark rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl cursor-pointer" data-category="statistics" data-video="uzkc-qNVoOk">
+                        <div class="relative group">
+                            <img src="https://img.youtube.com/vi/uzkc-qNVoOk/maxresdefault.jpg" alt="Probability" class="w-full h-48 object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-4xl text-white">play_arrow</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm px-2 py-1 rounded text-white text-xs font-semibold">
+                                16:50
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">Probability Theory - Basic Concepts</h3>
+                            <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3 line-clamp-2">
+                                Introduction to probability, sample spaces, events, and calculating probabilities.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-text-sub-light dark:text-text-sub-dark">
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">visibility</span>
+                                    95K views
+                                </span>
+                                <span>Khan Academy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 8: Statistics Introduction -->
+                    <div class="video-card bg-card-light dark:bg-card-dark rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl cursor-pointer" data-category="statistics" data-video="xxpc-HPKN28">
+                        <div class="relative group">
+                            <img src="https://img.youtube.com/vi/xxpc-HPKN28/maxresdefault.jpg" alt="Statistics" class="w-full h-48 object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-4xl text-white">play_arrow</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm px-2 py-1 rounded text-white text-xs font-semibold">
+                                20:15
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">Introduction to Statistics and Data Analysis</h3>
+                            <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3 line-clamp-2">
+                                Learn about mean, median, mode, standard deviation, and data visualization techniques.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-text-sub-light dark:text-text-sub-dark">
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">visibility</span>
+                                    112K views
+                                </span>
+                                <span>Khan Academy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Video Card 9: Advanced Algebra -->
+                    <div class="video-card bg-card-light dark:bg-card-dark rounded-xl overflow-hidden transition-all duration-300 hover:shadow-xl cursor-pointer" data-category="algebra" data-video="1khghXa0mI8">
+                        <div class="relative group">
+                            <img src="https://img.youtube.com/vi/1khghXa0mI8/maxresdefault.jpg" alt="Advanced Algebra" class="w-full h-48 object-cover">
+                            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-4xl text-white">play_arrow</span>
+                                </div>
+                            </div>
+                            <div class="absolute bottom-2 right-2 bg-black/80 backdrop-blur-sm px-2 py-1 rounded text-white text-xs font-semibold">
+                                32:10
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">Quadratic Equations and Functions</h3>
+                            <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3 line-clamp-2">
+                                Complete guide to solving and graphing quadratic equations using various methods.
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-text-sub-light dark:text-text-sub-dark">
+                                <span class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">visibility</span>
+                                    167K views
+                                </span>
+                                <span>Khan Academy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </section>
+                
+                <!-- ==================== POPULAR PLAYLISTS SECTION ==================== -->
+                <section>
+                <!-- Popular Playlists Section -->
+                <div class="mt-16">
+                    <h2 class="text-3xl font-bold mb-8 text-center">Featured Playlists</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Playlist 1 -->
+                        <a href="https://www.youtube.com/playlist?list=PLSQl0a2vh4HC5feHa6Rc5c0wbRTx56nF7" target="_blank" class="playlist-card block p-6 bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] hover:border-primary transition-all duration-300 hover:shadow-xl">
+                            <div class="flex items-start gap-4">
+                                <div class="size-20 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-4xl text-primary">playlist_play</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold mb-2">Complete Algebra Course</h3>
+                                    <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3">
+                                        Comprehensive algebra playlist from basics to advanced topics
+                                    </p>
+                                    <div class="flex items-center gap-4 text-xs text-text-sub-light dark:text-text-sub-dark">
+                                        <span>45 videos</span>
+                                        <span>•</span>
+                                        <span>Khan Academy</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Playlist 2 -->
+                        <a href="https://www.youtube.com/playlist?list=PL19E79A0638C8D449" target="_blank" class="playlist-card block p-6 bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] hover:border-primary transition-all duration-300 hover:shadow-xl">
+                            <div class="flex items-start gap-4">
+                                <div class="size-20 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                    <span class="material-symbols-outlined text-4xl text-primary">playlist_play</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold mb-2">Calculus Essentials</h3>
+                                    <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-3">
+                                        Master calculus from limits to integration with step-by-step videos
+                                    </p>
+                                    <div class="flex items-center gap-4 text-xs text-text-sub-light dark:text-text-sub-dark">
+                                        <span>62 videos</span>
+                                        <span>•</span>
+                                        <span>Khan Academy</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- ==================== VIDEO PLAYER MODAL ==================== -->
+        <div id="videoModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4">
+            <div class="relative w-full max-w-6xl">
+                <!-- Close Button -->
+                <button id="closeVideoModal" class="absolute -top-12 right-0 size-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-all">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+                
+                <!-- Video Container -->
+                <div class="relative w-full bg-black rounded-xl overflow-hidden shadow-2xl" style="padding-bottom: 56.25%;">
+                    <iframe id="videoPlayer" class="absolute inset-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                
+                <!-- Video Info -->
+                <div class="mt-6 bg-card-light dark:bg-card-dark rounded-xl p-6">
+                    <h2 id="videoModalTitle" class="text-2xl font-bold mb-2"></h2>
+                    <p id="videoModalDescription" class="text-text-sub-light dark:text-text-sub-dark"></p>
+                </div>
+            </div>
+        </div>
+        </main>
+
+        <!-- ==================== FOOTER SECTION ==================== -->
+        <footer>
+            <div class="container">
+                <div class="profile">
+                    <div class="logo">
+                        <img src="../images/favicon.png" alt="logo" />
+                        <a href="">MathLearn</a>
+                    </div>
+
+                    <!-- Short About -->
+                    <p>
+                        Empowering students to master mathematics through interactive lessons, 
+                        quizzes, and comprehensive learning resources.
+                    </p>
+
+                    <!-- Social Media -->
+                    <div class="social-media-container">
+                        <div class="social-media">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div class="social-media">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <div class="social-media">
+                            <i class="fa-brands fa-facebook"></i>
+                        </div>
+                        <div class="social-media">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="link-container">
+                    <div class="information">
+                        <h1>Information</h1>
+                        <ul>
+                            <li>
+                                <a href="#">Our Company</a>
+                            </li>
+                            <li>
+                                <a href="#">About Us</a>
+                            </li>
+                            <li>
+                                <a href="#">Blog</a>
+                            </li>
+                            <li>
+                                <a href="#">Shop</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="resource">
+                        <h1>Resources</h1>
+                        <ul>
+                            <li>
+                                <a href="#">Support 24/7</a>
+                            </li>
+                            <li>
+                                <a href="#">Help Center</a>
+                            </li>
+                            <li>
+                                <a href="#">Terms & Condition</a>
+                            </li>
+                            <li>
+                                <a href="#">How-to Instructions</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="navigation">
+                        <h1>Navigation</h1>
+                        <ul>
+                            <li>
+                                <a href="index.html">Home</a>
+                            </li>
+                            <li>
+                                <a href="modules.html">Modules</a>
+                            </li>
+                            <li>
+                                <a href="quizzes.html">Quizzes</a>
+                            </li>
+                            <li>
+                                <a href="videos.html">Video Tutorials</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">calculate</span>
+                        <span class="font-bold">MathLearn</span>
+                    </div>
+                    <p>© 2025 MathLearn. Designed for Math Learning.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Icon -->
+    <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+    
+    <!-- JavaScript -->
+    <script src="../java/script.js"></script>
+    <script src="../java/videos.js"></script>
+</body>
+</html>

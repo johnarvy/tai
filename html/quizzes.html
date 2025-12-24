@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link rel="icon" type="image/png" href="../images/favicon.png"/>
+    <title>Quizzes - MathLearn</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#38e07b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122118",
+                        "card-dark": "#1b3124",
+                        "card-light": "#ffffff",
+                        "text-main-dark": "#ffffff",
+                        "text-main-light": "#122118",
+                        "text-sub-dark": "#96c5a9",
+                        "text-sub-light": "#4a6c58",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../css/styles.css"/>
+    <link rel="stylesheet" href="../css/quizzes.css"/>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark transition-colors duration-300">
+    <div class="flex flex-col min-h-screen">
+        
+        <!-- ==================== TOP NAVIGATION BAR ==================== -->
+        <header class="sticky top-0 w-full h-20 border-b border-[#e0e7e3] dark:border-[#264532] bg-white/90 backdrop-blur-md dark:bg-[#122118]/90 flex items-center justify-between px-8 z-50 shrink-0 transition-colors duration-300">
+            
+            <!-- Logo Section -->
+            <div class="flex items-center gap-4">
+                <div class="size-10 text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-4xl">calculate</span>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight text-text-main-light dark:text-white">MathLearn</h2>
+            </div>
+            
+            <!-- Right Side Actions -->
+            <div class="flex items-center gap-4">
+                <!-- Search Bar -->
+                <div class="relative hidden lg:block">
+                    <input type="text" id="searchInput" placeholder="Search topics..." 
+                           class="w-64 h-10 pl-10 pr-4 rounded-full bg-[#e0e7e3] dark:bg-[#264532] text-sm focus:outline-none focus:ring-2 focus:ring-primary transition-all" />
+                    <span class="material-symbols-outlined absolute left-3 top-2 text-text-sub-light dark:text-text-sub-dark text-xl">search</span>
+                    <div id="searchResults" class="hidden absolute top-12 left-0 right-0 bg-white dark:bg-[#1b3124] border border-[#e0e7e3] dark:border-[#264532] rounded-xl shadow-xl max-h-96 overflow-y-auto z-50"></div>
+                </div>
+                
+                <!-- Navigation Links (Desktop) -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-xl font-semibold hover:text-primary transition-colors" href="../index.html">Home</a>
+                    <a class="text-xl font-semibold hover:text-primary transition-colors" href="modules.html">Modules</a>
+                    <a class="text-xl font-semibold text-primary transition-colors" href="quizzes.html">Quizzes</a>
+                    <a class="text-xl font-semibold hover:text-primary transition-colors" href="videos.html">Video Tutorials</a>
+                </nav>
+                
+                <!-- Dark Mode Toggle Button -->
+                <button id="darkModeToggle" class="relative flex items-center justify-center size-10 rounded-full bg-[#e0e7e3] dark:bg-[#264532] hover:bg-primary/20 transition-colors group">
+                    <span class="material-symbols-outlined text-text-main-light dark:text-white group-hover:text-primary transition-colors">dark_mode</span>
+                </button>
+                
+                <!-- Mobile Menu Hamburger Icon (Animated) -->
+                <button id="mobileMenuToggle" class="md:hidden flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors">
+                    <svg id="menuToggleIcon" class="size-8 text-text-main-light dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 32 32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path id="menuTopPath" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"/>
+                        <path d="M7 16 27 16"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+        
+        <!-- ==================== MOBILE MENU BACKDROP (OVERLAY) ==================== -->
+        <div id="mobileMenuBackdrop" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden transition-opacity duration-300"></div>
+        
+        <!-- ==================== MOBILE MENU (SIDE DRAWER) ==================== -->
+        <div id="mobileMenu" class="fixed top-0 right-0 h-full w-[280px] bg-white dark:bg-[#122118] border-l border-[#e0e7e3] dark:border-[#264532] shadow-2xl z-50 md:hidden transform translate-x-full transition-transform duration-300 ease-in-out">
+            <!-- Mobile Menu Header -->
+            <div class="flex items-center justify-between px-6 py-5 border-b border-[#e0e7e3] dark:border-[#264532]">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-2xl">calculate</span>
+                    <h3 class="text-lg font-bold text-text-main-light dark:text-white">Menu</h3>
+                </div>
+                <button id="closeMobileMenu" class="size-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Navigation Links -->
+            <nav class="flex flex-col p-6 gap-2">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors" href="../index.html">
+                    <span class="material-symbols-outlined text-2xl">home</span>
+                    <span class="text-lg font-semibold">Home</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors" href="modules.html">
+                    <span class="material-symbols-outlined text-2xl">menu_book</span>
+                    <span class="text-lg font-semibold">Modules</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary transition-colors" href="quizzes.html">
+                    <span class="material-symbols-outlined text-2xl">quiz</span>
+                    <span class="text-lg font-semibold">Quizzes</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors" href="videos.html">
+                    <span class="material-symbols-outlined text-2xl">play_circle</span>
+                    <span class="text-lg font-semibold">Video Tutorials</span>
+                </a>
+            </nav>
+        </div>
+        
+        <!-- ==================== NOTES MODAL ==================== -->
+        <div id="notesModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-[#1b3124] rounded-2xl p-6 w-full max-w-3xl border border-[#e0e7e3] dark:border-[#264532] shadow-2xl max-h-[80vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-text-main-light dark:text-white">My Notes</h3>
+                    <button id="closeNotes" class="size-8 rounded-full hover:bg-gray-100 dark:hover:bg-[#264532] flex items-center justify-center">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <div class="mb-4">
+                    <input type="text" id="noteTitle" placeholder="Note title..." class="w-full px-4 py-2 rounded-lg bg-[#e0e7e3] dark:bg-[#264532] mb-2 focus:outline-none focus:ring-2 focus:ring-primary" />
+                    <textarea id="noteContent" placeholder="Write your notes here..." rows="6" class="w-full px-4 py-2 rounded-lg bg-[#e0e7e3] dark:bg-[#264532] focus:outline-none focus:ring-2 focus:ring-primary resize-none"></textarea>
+                    <div class="flex gap-2 mt-2">
+                        <button id="saveNote" class="px-6 py-2 rounded-full bg-primary text-[#122118] font-bold hover:bg-[#2ec56b] transition-colors">
+                            Save Note
+                        </button>
+                        <button id="clearNote" class="px-6 py-2 rounded-full border border-[#e0e7e3] dark:border-[#264532] font-bold hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+                <div id="notesList" class="space-y-3">
+                    <p class="text-center text-text-sub-light dark:text-text-sub-dark py-4">No notes yet. Start taking notes!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== FLOATING NOTES BUTTON ==================== -->
+        <button id="floatingNotesBtn" class="fixed bottom-6 right-6 size-14 rounded-full bg-primary text-[#122118] shadow-2xl hover:scale-110 transition-transform z-40 flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl">note_add</span>
+        </button>
+        
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <main class="flex-1 w-full bg-white dark:bg-background-dark relative scroll-smooth">
+            <div class="max-w-[1600px] mx-auto px-4 py-6 md:px-6 md:py-8 flex flex-col gap-12 md:gap-20">
+                
+                <!-- ==================== PAGE HEADER ==================== -->
+                <section class="@container pt-8">
+                    <div class="flex flex-col gap-6 max-w-3xl">
+                        <!-- Page Title -->
+                        <div class="flex flex-col gap-4">
+                            <h1 class="text-5xl md:text-6xl font-black tracking-tight text-text-main-light dark:text-white">
+                                Math <span class="text-primary">Quizzes</span>
+                            </h1>
+                            <p class="text-xl text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                                Test your knowledge with interactive quizzes covering different math topics. Track your progress and improve your skills!
+                            </p>
+                        </div>
+                        
+                        <!-- Filter Buttons -->
+                        <div class="flex flex-wrap gap-3 mt-4">
+                            <button class="quiz-filter-btn active px-6 py-2.5 rounded-full bg-primary text-[#122118] font-bold text-sm transition-all" data-category="all">
+                                All Quizzes
+                            </button>
+                            <button class="quiz-filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-category="algebra">
+                                Algebra
+                            </button>
+                            <button class="quiz-filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-category="geometry">
+                                Geometry
+                            </button>
+                            <button class="quiz-filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-category="calculus">
+                                Calculus
+                            </button>
+                            <button class="quiz-filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-category="statistics">
+                                Statistics
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- ==================== QUIZZES GRID ==================== -->
+                <section>
+                <!-- Quizzes Grid -->
+                <!-- ⭐ EDIT QUIZ CARD LAYOUT:
+                     - Change grid-cols numbers to control cards per row:
+                       * grid-cols-1 = 1 card per row (mobile)
+                       * md:grid-cols-2 = 2 cards per row (tablet)
+                       * lg:grid-cols-3 = 3 cards per row (desktop)
+                     - Change gap-6 to control spacing (gap-4, gap-8, etc.) -->
+                <div id="quizzesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    
+                    <!-- Quiz Card 1: Basic Algebra -->
+                    <div class="quiz-card bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-primary" data-category="algebra">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <!-- ⭐ EDIT QUIZ ICON: Change 'functions' to different Material Icon name
+                                     (school, calculate, quiz, math_symbols, etc.) -->
+                                <div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl text-primary">functions</span>
+                                </div>
+                                <!-- ⭐ EDIT DIFFICULTY BADGE: Change text and colors
+                                     Colors: bg-green-100 (easy), bg-yellow-100 (medium), bg-red-100 (hard) -->
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+                                    Beginner
+                                </span>
+                            </div>
+                            <!-- ⭐ EDIT QUIZ TITLE: Change the title text here -->
+                            <h3 class="text-2xl font-bold mb-2">Basic Algebra</h3>
+                            <!-- ⭐ EDIT QUIZ DESCRIPTION: Change the description text here -->
+                            <p class="text-text-sub-light dark:text-text-sub-dark mb-4">
+                                Test your understanding of basic algebraic operations, equations, and expressions.
+                            </p>
+                            <div class="flex items-center gap-4 mb-4 text-sm text-text-sub-light dark:text-text-sub-dark">
+                                <!-- ⭐ EDIT NUMBER OF QUESTIONS: Change the number below -->
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">quiz</span>
+                                    <span>15 Questions</span>
+                                </div>
+                                <!-- ⭐ EDIT TIME DURATION: Change the time below -->
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">schedule</span>
+                                    <span>20 min</span>
+                                </div>
+                            </div>
+                            <!-- ⭐ EDIT QUIZ LINK: Change the href URL to link to different quiz -->
+                            <a href="https://www.khanacademy.org/math/algebra" target="_blank" class="quiz-btn block w-full py-3 px-4 rounded-lg bg-primary text-white font-semibold text-center transition-all duration-300 hover:bg-emerald-500">
+                                Start Quiz
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card 2: Linear Equations -->
+                    <div class="quiz-card bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-primary" data-category="algebra">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl text-primary">timeline</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">
+                                    Intermediate
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Linear Equations</h3>
+                            <p class="text-text-sub-light dark:text-text-sub-dark mb-4">
+                                Master solving and graphing linear equations in one and two variables.
+                            </p>
+                            <div class="flex items-center gap-4 mb-4 text-sm text-text-sub-light dark:text-text-sub-dark">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">quiz</span>
+                                    <span>20 Questions</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">schedule</span>
+                                    <span>25 min</span>
+                                </div>
+                            </div>
+                            <a href="https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:solve-equations-inequalities" target="_blank" class="quiz-btn block w-full py-3 px-4 rounded-lg bg-primary text-white font-semibold text-center transition-all duration-300 hover:bg-emerald-500">
+                                Start Quiz
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card 3: Geometry Basics -->
+                    <div class="quiz-card bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-primary" data-category="geometry">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl text-primary">square</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+                                    Beginner
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Geometry Basics</h3>
+                            <p class="text-text-sub-light dark:text-text-sub-dark mb-4">
+                                Learn about shapes, angles, areas, and perimeters with fundamental geometry problems.
+                            </p>
+                            <div class="flex items-center gap-4 mb-4 text-sm text-text-sub-light dark:text-text-sub-dark">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">quiz</span>
+                                    <span>18 Questions</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">schedule</span>
+                                    <span>22 min</span>
+                                </div>
+                            </div>
+                            <a href="https://www.khanacademy.org/math/geometry" target="_blank" class="quiz-btn block w-full py-3 px-4 rounded-lg bg-primary text-white font-semibold text-center transition-all duration-300 hover:bg-emerald-500">
+                                Start Quiz
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card 4: Trigonometry -->
+                    <div class="quiz-card bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-primary" data-category="geometry">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl text-primary">change_history</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400">
+                                    Advanced
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Trigonometry</h3>
+                            <p class="text-text-sub-light dark:text-text-sub-dark mb-4">
+                                Challenge yourself with trigonometric functions, identities, and applications.
+                            </p>
+                            <div class="flex items-center gap-4 mb-4 text-sm text-text-sub-light dark:text-text-sub-dark">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">quiz</span>
+                                    <span>25 Questions</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">schedule</span>
+                                    <span>35 min</span>
+                                </div>
+                            </div>
+                            <a href="https://www.khanacademy.org/math/trigonometry" target="_blank" class="quiz-btn block w-full py-3 px-4 rounded-lg bg-primary text-white font-semibold text-center transition-all duration-300 hover:bg-emerald-500">
+                                Start Quiz
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card 5: Calculus I -->
+                    <div class="quiz-card bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-primary" data-category="calculus">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl text-primary">show_chart</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">
+                                    Intermediate
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Calculus I - Limits & Derivatives</h3>
+                            <p class="text-text-sub-light dark:text-text-sub-dark mb-4">
+                                Test your knowledge of limits, continuity, and basic differentiation techniques.
+                            </p>
+                            <div class="flex items-center gap-4 mb-4 text-sm text-text-sub-light dark:text-text-sub-dark">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">quiz</span>
+                                    <span>22 Questions</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">schedule</span>
+                                    <span>30 min</span>
+                                </div>
+                            </div>
+                            <a href="https://www.khanacademy.org/math/calculus-1" target="_blank" class="quiz-btn block w-full py-3 px-4 rounded-lg bg-primary text-white font-semibold text-center transition-all duration-300 hover:bg-emerald-500">
+                                Start Quiz
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card 6: Integral Calculus -->
+                    <div class="quiz-card bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-primary" data-category="calculus">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl text-primary">integration_instructions</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400">
+                                    Advanced
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Integral Calculus</h3>
+                            <p class="text-text-sub-light dark:text-text-sub-dark mb-4">
+                                Master integration techniques and their applications in calculus.
+                            </p>
+                            <div class="flex items-center gap-4 mb-4 text-sm text-text-sub-light dark:text-text-sub-dark">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">quiz</span>
+                                    <span>20 Questions</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">schedule</span>
+                                    <span>35 min</span>
+                                </div>
+                            </div>
+                            <a href="https://www.khanacademy.org/math/calculus-2" target="_blank" class="quiz-btn block w-full py-3 px-4 rounded-lg bg-primary text-white font-semibold text-center transition-all duration-300 hover:bg-emerald-500">
+                                Start Quiz
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card 7: Probability -->
+                    <div class="quiz-card bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-primary" data-category="statistics">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl text-primary">casino</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+                                    Beginner
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Probability Basics</h3>
+                            <p class="text-text-sub-light dark:text-text-sub-dark mb-4">
+                                Learn the fundamentals of probability theory and solve practical problems.
+                            </p>
+                            <div class="flex items-center gap-4 mb-4 text-sm text-text-sub-light dark:text-text-sub-dark">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">quiz</span>
+                                    <span>16 Questions</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">schedule</span>
+                                    <span>20 min</span>
+                                </div>
+                            </div>
+                            <a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" class="quiz-btn block w-full py-3 px-4 rounded-lg bg-primary text-white font-semibold text-center transition-all duration-300 hover:bg-emerald-500">
+                                Start Quiz
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card 8: Statistics -->
+                    <div class="quiz-card bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-primary" data-category="statistics">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl text-primary">bar_chart</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400">
+                                    Intermediate
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Descriptive Statistics</h3>
+                            <p class="text-text-sub-light dark:text-text-sub-dark mb-4">
+                                Understand measures of central tendency, variance, and data analysis.
+                            </p>
+                            <div class="flex items-center gap-4 mb-4 text-sm text-text-sub-light dark:text-text-sub-dark">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">quiz</span>
+                                    <span>18 Questions</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">schedule</span>
+                                    <span>25 min</span>
+                                </div>
+                            </div>
+                            <a href="https://www.khanacademy.org/math/ap-statistics" target="_blank" class="quiz-btn block w-full py-3 px-4 rounded-lg bg-primary text-white font-semibold text-center transition-all duration-300 hover:bg-emerald-500">
+                                Start Quiz
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Card 9: Mixed Practice -->
+                    <div class="quiz-card bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532] overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 hover:border-primary" data-category="algebra geometry calculus statistics">
+                        <div class="p-6">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-3xl text-primary">psychology</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-sm font-semibold bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400">
+                                    Mixed
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">Comprehensive Practice</h3>
+                            <p class="text-text-sub-light dark:text-text-sub-dark mb-4">
+                                A comprehensive quiz covering all major topics. Perfect for exam preparation!
+                            </p>
+                            <div class="flex items-center gap-4 mb-4 text-sm text-text-sub-light dark:text-text-sub-dark">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">quiz</span>
+                                    <span>30 Questions</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-base">schedule</span>
+                                    <span>45 min</span>
+                                </div>
+                            </div>
+                            <a href="https://www.khanacademy.org/math" target="_blank" class="quiz-btn block w-full py-3 px-4 rounded-lg bg-primary text-white font-semibold text-center transition-all duration-300 hover:bg-emerald-500">
+                                Start Quiz
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+                </section>
+                
+                <!-- ==================== ADDITIONAL RESOURCES SECTION ==================== -->
+                <section>
+                <!-- Additional Resources Section -->
+                <div class="mt-16 p-8 bg-card-light dark:bg-card-dark rounded-xl border border-[#e0e7e3] dark:border-[#264532]">
+                    <h2 class="text-3xl font-bold mb-6 text-center">More Quiz Resources</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <a href="https://www.mathsisfun.com/quiz/index.html" target="_blank" class="resource-link block p-6 rounded-lg bg-primary/5 hover:bg-primary/10 border border-primary/20 hover:border-primary/40 transition-all duration-300">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="material-symbols-outlined text-3xl text-primary">school</span>
+                                <h3 class="text-xl font-bold">Math is Fun</h3>
+                            </div>
+                            <p class="text-text-sub-light dark:text-text-sub-dark">Interactive quizzes on various math topics with instant feedback.</p>
+                        </a>
+                        <a href="https://www.ixl.com/math/" target="_blank" class="resource-link block p-6 rounded-lg bg-primary/5 hover:bg-primary/10 border border-primary/20 hover:border-primary/40 transition-all duration-300">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="material-symbols-outlined text-3xl text-primary">workspace_premium</span>
+                                <h3 class="text-xl font-bold">IXL Math</h3>
+                            </div>
+                            <p class="text-text-sub-light dark:text-text-sub-dark">Comprehensive skill-building practice with detailed explanations.</p>
+                        </a>
+                        <a href="https://brilliant.org/courses/" target="_blank" class="resource-link block p-6 rounded-lg bg-primary/5 hover:bg-primary/10 border border-primary/20 hover:border-primary/40 transition-all duration-300">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="material-symbols-outlined text-3xl text-primary">emoji_objects</span>
+                                <h3 class="text-xl font-bold">Brilliant</h3>
+                            </div>
+                            <p class="text-text-sub-light dark:text-text-sub-dark">Problem-solving challenges that build mathematical intuition.</p>
+                        </a>
+                    </div>
+                </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- ==================== FOOTER SECTION ==================== -->
+        <footer>
+            <div class="container">
+                <div class="profile">
+                    <div class="logo">
+                        <img src="../images/favicon.png" alt="logo" />
+                        <a href="">MathLearn</a>
+                    </div>
+
+                    <!-- Short About -->
+                    <p>
+                        Empowering students to master mathematics through interactive lessons, 
+                        quizzes, and comprehensive learning resources.
+                    </p>
+
+                    <!-- Social Media -->
+                    <div class="social-media-container">
+                        <div class="social-media">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div class="social-media">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <div class="social-media">
+                            <i class="fa-brands fa-facebook"></i>
+                        </div>
+                        <div class="social-media">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="link-container">
+                    <div class="information">
+                        <h1>Information</h1>
+                        <ul>
+                            <li>
+                                <a href="#">Our Company</a>
+                            </li>
+                            <li>
+                                <a href="#">About Us</a>
+                            </li>
+                            <li>
+                                <a href="#">Blog</a>
+                            </li>
+                            <li>
+                                <a href="#">Shop</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="resource">
+                        <h1>Resources</h1>
+                        <ul>
+                            <li>
+                                <a href="#">Support 24/7</a>
+                            </li>
+                            <li>
+                                <a href="#">Help Center</a>
+                            </li>
+                            <li>
+                                <a href="#">Terms & Condition</a>
+                            </li>
+                            <li>
+                                <a href="#">How-to Instructions</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="navigation">
+                        <h1>Navigation</h1>
+                        <ul>
+                            <li>
+                                <a href="index.html">Home</a>
+                            </li>
+                            <li>
+                                <a href="modules.html">Modules</a>
+                            </li>
+                            <li>
+                                <a href="quizzes.html">Quizzes</a>
+                            </li>
+                            <li>
+                                <a href="videos.html">Video Tutorials</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">calculate</span>
+                        <span class="font-bold">MathLearn</span>
+                    </div>
+                    <p>© 2025 MathLearn. Designed for Math Learning.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Icon -->
+    <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+    
+    <!-- JavaScript -->
+    <script src="../java/script.js"></script>
+    <script src="../java/quizzes.js"></script>
+</body>
+</html>

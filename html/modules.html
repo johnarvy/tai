@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link rel="icon" type="image/png" href="../images/favicon.png"/>
+    <title>Modules - MathLearn</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#38e07b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122118",
+                        "card-dark": "#1b3124",
+                        "card-light": "#ffffff",
+                        "text-main-dark": "#ffffff",
+                        "text-main-light": "#122118",
+                        "text-sub-dark": "#96c5a9",
+                        "text-sub-light": "#4a6c58",
+                    },
+                    fontFamily: {
+                        "display": ["Spline Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="../css/styles.css"/>
+    <link rel="stylesheet" href="../css/modules.css"/>
+</head>
+
+<body class="font-display bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark transition-colors duration-300">
+    <div class="flex flex-col min-h-screen">
+        
+        <!-- ==================== TOP NAVIGATION BAR ==================== -->
+        <header class="sticky top-0 w-full h-20 border-b border-[#e0e7e3] dark:border-[#264532] bg-white/90 backdrop-blur-md dark:bg-[#122118]/90 flex items-center justify-between px-8 z-50 shrink-0 transition-colors duration-300">
+            
+            <!-- Logo Section -->
+            <div class="flex items-center gap-4">
+                <div class="size-10 text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-4xl">calculate</span>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight text-text-main-light dark:text-white">MathLearn</h2>
+            </div>
+            
+            <!-- Right Side Actions -->
+            <div class="flex items-center gap-4">
+                <!-- Search Bar -->
+                <div class="relative hidden lg:block">
+                    <input type="text" id="searchInput" placeholder="Search topics..." 
+                           class="w-64 h-10 pl-10 pr-4 rounded-full bg-[#e0e7e3] dark:bg-[#264532] text-sm focus:outline-none focus:ring-2 focus:ring-primary transition-all" />
+                    <span class="material-symbols-outlined absolute left-3 top-2 text-text-sub-light dark:text-text-sub-dark text-xl">search</span>
+                    <div id="searchResults" class="hidden absolute top-12 left-0 right-0 bg-white dark:bg-[#1b3124] border border-[#e0e7e3] dark:border-[#264532] rounded-xl shadow-xl max-h-96 overflow-y-auto z-50"></div>
+                </div>
+                
+                <!-- Navigation Links (Desktop) -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-xl font-semibold hover:text-primary transition-colors" href="../index.html">Home</a>
+                    <a class="text-xl font-semibold text-primary transition-colors" href="modules.html">Modules</a>
+                    <a class="text-xl font-semibold hover:text-primary transition-colors" href="quizzes.html">Quizzes</a>
+                    <a class="text-xl font-semibold hover:text-primary transition-colors" href="videos.html">Video Tutorials</a>
+                </nav>
+                
+                <!-- Dark Mode Toggle Button -->
+                <button id="darkModeToggle" class="relative flex items-center justify-center size-10 rounded-full bg-[#e0e7e3] dark:bg-[#264532] hover:bg-primary/20 transition-colors group">
+                    <span class="material-symbols-outlined text-text-main-light dark:text-white group-hover:text-primary transition-colors">dark_mode</span>
+                </button>
+                
+                <!-- Mobile Menu Hamburger Icon (Animated) -->
+                <button id="mobileMenuToggle" class="md:hidden flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors">
+                    <svg id="menuToggleIcon" class="size-8 text-text-main-light dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 32 32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path id="menuTopPath" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"/>
+                        <path d="M7 16 27 16"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+        
+        <!-- ==================== MOBILE MENU BACKDROP (OVERLAY) ==================== -->
+        <div id="mobileMenuBackdrop" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden transition-opacity duration-300"></div>
+        
+        <!-- ==================== MOBILE MENU (SIDE DRAWER) ==================== -->
+        <div id="mobileMenu" class="fixed top-0 right-0 h-full w-[280px] bg-white dark:bg-[#122118] border-l border-[#e0e7e3] dark:border-[#264532] shadow-2xl z-50 md:hidden transform translate-x-full transition-transform duration-300 ease-in-out">
+            <!-- Mobile Menu Header -->
+            <div class="flex items-center justify-between px-6 py-5 border-b border-[#e0e7e3] dark:border-[#264532]">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-2xl">calculate</span>
+                    <h3 class="text-lg font-bold text-text-main-light dark:text-white">Menu</h3>
+                </div>
+                <button id="closeMobileMenu" class="flex items-center justify-center size-10 rounded-full hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors">
+                    <span class="material-symbols-outlined text-text-main-light dark:text-white">close</span>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation Links -->
+            <nav class="flex flex-col px-6 py-4">
+                <a class="py-4 text-base font-medium hover:text-primary transition-colors border-b border-[#e0e7e3] dark:border-[#264532] flex items-center gap-3" href="../index.html">
+                    <span class="material-symbols-outlined text-xl">home</span>
+                    Home
+                </a>
+                <a class="py-4 text-base font-medium text-primary transition-colors border-b border-[#e0e7e3] dark:border-[#264532] flex items-center gap-3" href="modules.html">
+                    <span class="material-symbols-outlined text-xl">school</span>
+                    Modules
+                </a>
+                <a class="py-4 text-base font-medium hover:text-primary transition-colors border-b border-[#e0e7e3] dark:border-[#264532] flex items-center gap-3" href="quizzes.html">
+                    <span class="material-symbols-outlined text-xl">quiz</span>
+                    Quizzes
+                </a>
+                <a class="py-4 text-base font-medium hover:text-primary transition-colors flex items-center gap-3" href="videos.html">
+                    <span class="material-symbols-outlined text-xl">smart_display</span>
+                    Video Tutorials
+                </a>
+            </nav>
+        </div>
+        
+        <!-- ==================== NOTES MODAL ==================== -->
+        <div id="notesModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-[#1b3124] rounded-2xl p-6 w-full max-w-3xl border border-[#e0e7e3] dark:border-[#264532] shadow-2xl max-h-[80vh] overflow-y-auto">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-text-main-light dark:text-white">My Notes</h3>
+                    <button id="closeNotes" class="size-8 rounded-full hover:bg-gray-100 dark:hover:bg-[#264532] flex items-center justify-center">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                </div>
+                <div class="mb-4">
+                    <input type="text" id="noteTitle" placeholder="Note title..." class="w-full px-4 py-2 rounded-lg bg-[#e0e7e3] dark:bg-[#264532] mb-2 focus:outline-none focus:ring-2 focus:ring-primary" />
+                    <textarea id="noteContent" placeholder="Write your notes here..." rows="6" class="w-full px-4 py-2 rounded-lg bg-[#e0e7e3] dark:bg-[#264532] focus:outline-none focus:ring-2 focus:ring-primary resize-none"></textarea>
+                    <div class="flex gap-2 mt-2">
+                        <button id="saveNote" class="px-6 py-2 rounded-full bg-primary text-[#122118] font-bold hover:bg-[#2ec56b] transition-colors">
+                            Save Note
+                        </button>
+                        <button id="clearNote" class="px-6 py-2 rounded-full border border-[#e0e7e3] dark:border-[#264532] font-bold hover:bg-gray-100 dark:hover:bg-[#264532] transition-colors">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+                <div id="notesList" class="space-y-3">
+                    <p class="text-center text-text-sub-light dark:text-text-sub-dark py-4">No notes yet. Start taking notes!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== FLOATING NOTES BUTTON ==================== -->
+        <button id="floatingNotesBtn" class="fixed bottom-6 right-6 size-14 rounded-full bg-primary text-[#122118] shadow-2xl hover:scale-110 transition-transform z-40 flex items-center justify-center">
+            <span class="material-symbols-outlined text-2xl">note_add</span>
+        </button>
+        
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <main class="flex-1 w-full bg-white dark:bg-background-dark relative scroll-smooth">
+            <div class="max-w-[1600px] mx-auto px-4 py-6 md:px-6 md:py-8 flex flex-col gap-12 md:gap-20">
+                
+                <!-- ==================== PAGE HEADER ==================== -->
+                <section class="@container pt-8">
+                    <div class="flex flex-col gap-6 max-w-3xl">
+                        <!-- Page Title -->
+                        <div class="flex flex-col gap-4">
+                            <h1 class="text-5xl md:text-6xl font-black tracking-tight text-text-main-light dark:text-white">
+                                Learning <span class="text-primary">Modules</span>
+                            </h1>
+                            <p class="text-xl text-text-sub-light dark:text-text-sub-dark leading-relaxed">
+                                Comprehensive courses designed to take you from beginner to advanced mathematics. Each module includes lessons, examples, and practice exercises.
+                            </p>
+                        </div>
+                        
+                        <!-- Filter Buttons -->
+                        <div class="flex flex-wrap gap-3 mt-4">
+                            <button class="filter-btn active px-6 py-2.5 rounded-full bg-primary text-[#122118] font-bold text-sm transition-all" data-filter="all">
+                                All Modules
+                            </button>
+                            <button class="filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-filter="beginner">
+                                Beginner
+                            </button>
+                            <button class="filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-filter="intermediate">
+                                Intermediate
+                            </button>
+                            <button class="filter-btn px-6 py-2.5 rounded-full border-2 border-[#e0e7e3] dark:border-[#264532] text-text-main-light dark:text-white font-bold text-sm hover:border-primary hover:text-primary transition-all" data-filter="advanced">
+                                Advanced
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- ==================== MODULES GRID ==================== -->
+                <section>
+                    <!-- ⭐ EDIT MODULE CARD LAYOUT:
+                         - Change grid-cols numbers to control cards per row:
+                           * grid-cols-1 = 1 card per row (mobile)
+                           * sm:grid-cols-2 = 2 cards per row (small screens)
+                           * lg:grid-cols-3 = 3 cards per row (large screens)
+                         - Change gap-6 to control spacing between cards (gap-4, gap-8, etc.) -->
+                    <div id="modulesContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Module Card 1: Algebra Basics -->
+                        <div class="module-card flex flex-col rounded-2xl overflow-hidden border border-[#e0e7e3] dark:border-[#264532] bg-white dark:bg-[#1b3124] hover:shadow-xl hover:shadow-primary/5 transition-all group h-full" data-level="beginner">
+                            <!-- ⭐ EDIT IMAGE HERE: Change the src attribute below to update the card background image -->
+                            <!-- ⭐ EDIT MODULE IMAGE SIZE: Change h-48 to adjust card image height
+                                 h-32 = smaller, h-48 = default, h-56 = medium, h-64 = larger -->
+                            <div class="h-48 bg-[#f0fdf4] dark:bg-[#16291f] relative overflow-hidden">
+                                <!-- ⭐ EDIT MODULE IMAGE: Replace the src URL below with your own image
+                                     or use local image: src="../images/algebra-bg.jpg" -->
+                                <img alt="Green geometric abstract shapes" 
+                                     class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" 
+                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZkICvByP4rJf78iIhHS0oBNlP6I68IQofUWbpOgmZuBkp8pIvWaryB45C28Y1zv6obhLotV-r00RvlTf-bw_Ew-BhrVxULvC5EV7xJrvWG79aA1ILadZWkI_TxQtayYgYzG4T1OP4eW_tD-mV4EeSWO-0mmgc4-CVtfzEujO64ay6gg8YpQ1kBMjSMoXBXPlDWgu-o85HEgVz-MxutMOHjyEF8q5fy0DOjG5DQ5QMTLKxX1cKzFdc1BUaV0rviOwZlVEZvD4v3Ss"/>
+                                <!-- Alternative: Use local image from images folder -->
+                                <!-- <img src="../images/algebra-bg.jpg" alt="Algebra Background" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" /> -->
+                                <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-md">Beginner</div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="material-symbols-outlined text-primary text-xl">functions</span>
+                                    <span class="text-xs font-bold text-text-sub-light dark:text-text-sub-dark uppercase tracking-wide">12 Lessons</span>
+                                </div>
+                                <!-- ⭐ EDIT MODULE TITLE: Change the title text here -->
+                                <h3 class="text-xl font-bold text-text-main-light dark:text-white mb-3">Algebra & Basic Mathematics</h3>
+                                <!-- ⭐ EDIT MODULE DESCRIPTION: Change the description text here -->
+                                <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-6 leading-relaxed">
+                                    Master the fundamentals of algebra including variables, equations, inequalities, and basic functions. Perfect for building a strong mathematical foundation.
+                                </p>
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <!-- ⭐ EDIT PDF LINK: Change the href to link to your PDF file
+                                         Put your PDF in the PDF folder and update the filename here -->
+                                    <a href="../PDF/Mathematics,Probability and Statistics,Applied Mathematics ( PDFDrive ).pdf" target="_blank" class="w-full py-3 rounded-full bg-primary text-[#122118] text-sm font-bold hover:bg-[#2ec56b] transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-primary/25 flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-base">picture_as_pdf</span>
+                                        Open
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Module Card 2: Geometry Fundamentals -->
+                        <div class="module-card flex flex-col rounded-2xl overflow-hidden border border-[#e0e7e3] dark:border-[#264532] bg-white dark:bg-[#1b3124] hover:shadow-xl hover:shadow-primary/5 transition-all group h-full" data-level="intermediate">
+                            <!-- ⭐ EDIT IMAGE HERE: Change the src attribute below to update the card background image -->
+                            <div class="h-48 bg-[#f0fdf4] dark:bg-[#16291f] relative overflow-hidden">
+                                <img alt="Abstract minimalistic geometric composition" 
+                                     class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" 
+                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZfBJjHAvdhimHid3NaD3DxZzYN9AkJXrMrGpaI06r42fINnpJDjUnsFFT9zEeQziQL4QmjSFh2mbHI8hjM3gPXezbCXMeSNEm8RvuE3fPuiyAzEP48ZjvG_e64pfO7vGhGhQy1G9jn3EpP2fwGnlnMOZ_icY9bwK6NcjvfM5LdkwfxpWL2Ujq2oAvxyCEmDd_kXIpjCynfJebyMtVB9R-Gg7AhRfCh688fxE7yw2NeUsNexqGSMuIkWVWy1Ks19LsgQp_EUEc0f8"/>
+                                <!-- Alternative: Use local image from images folder -->
+                                <!-- <img src="../images/geometry-bg.jpg" alt="Geometry Background" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" /> -->
+                                <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-md">Intermediate</div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="material-symbols-outlined text-primary text-xl">change_history</span>
+                                    <span class="text-xs font-bold text-text-sub-light dark:text-text-sub-dark uppercase tracking-wide">15 Lessons</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-text-main-light dark:text-white mb-3">Geometry & Spatial Mathematics</h3>
+                                <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-6 leading-relaxed">
+                                    Explore the properties of shapes, angles, and spatial relationships. Learn about triangles, circles, polygons, and geometric proofs.
+                                </p>
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <a href="../PDF/Mathematics,Probability and Statistics,Applied Mathematics ( PDFDrive ).pdf" target="_blank" class="w-full py-3 rounded-full bg-primary text-[#122118] text-sm font-bold hover:bg-[#2ec56b] transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-primary/25 flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-base">picture_as_pdf</span>
+                                        Open
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Module Card 3: Trigonometry Essentials -->
+                        <div class="module-card flex flex-col rounded-2xl overflow-hidden border border-[#e0e7e3] dark:border-[#264532] bg-white dark:bg-[#1b3124] hover:shadow-xl hover:shadow-primary/5 transition-all group h-full" data-level="intermediate">
+                            <!-- ⭐ EDIT IMAGE HERE: Change the src attribute below to update the card background image -->
+                            <div class="h-48 bg-[#f0fdf4] dark:bg-[#16291f] relative overflow-hidden">
+                                <img alt="Close up of mathematical formulas written on blackboard" 
+                                     class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" 
+                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmb0iGQTHFUUh3vNbIndRSM7rWD8fZJyTp_qnLQahcdPCOwKs_aEYkowmL0bDFy39Lmdz4ADakp0uNnnl4vYBFLBxsFwplYNSm_4Ny51E0ySrqqmpXh3YkPb8IdwFsIXvef8142RVGE3EkRyp3M5N-WvGXCSvxrNdWRBJ2H6kUWrZ1WCNn6OswgxPhhW-YyRwBNh_iJQhrDkVKNUCdpYvN2HCu1VHBa-228_Uhq08mKgVkWSfJj1lJ6ADFBvZygWuod_YhH0DExxw"/>
+                                <!-- Alternative: Use local image from images folder -->
+                                <!-- <img src="../images/trigonometry-bg.jpg" alt="Trigonometry Background" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" /> -->
+                                <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-md">Intermediate</div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="material-symbols-outlined text-primary text-xl">show_chart</span>
+                                    <span class="text-xs font-bold text-text-sub-light dark:text-text-sub-dark uppercase tracking-wide">14 Lessons</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-text-main-light dark:text-white mb-3">Trigonometry & Functions</h3>
+                                <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-6 leading-relaxed">
+                                    Study the relationships between angles and sides in triangles. Master sine, cosine, tangent, and their applications in real-world problems.
+                                </p>
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <a href="../PDF/Mathematics,Probability and Statistics,Applied Mathematics ( PDFDrive ).pdf" target="_blank" class="w-full py-3 rounded-full bg-primary text-[#122118] text-sm font-bold hover:bg-[#2ec56b] transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-primary/25 flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-base">picture_as_pdf</span>
+                                        Open
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Module Card 4: Calculus Introduction -->
+                        <div class="module-card flex flex-col rounded-2xl overflow-hidden border border-[#e0e7e3] dark:border-[#264532] bg-white dark:bg-[#1b3124] hover:shadow-xl hover:shadow-primary/5 transition-all group h-full" data-level="advanced">
+                            <!-- ⭐ EDIT IMAGE HERE: Change the src attribute below to update the card background image -->
+                            <div class="h-48 bg-[#f0fdf4] dark:bg-[#16291f] relative overflow-hidden">
+                                <img alt="Abstract modern gradient background" 
+                                     class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" 
+                                     src="../images/image.png"/>
+                                <!-- Alternative: Use local image from images folder -->
+                                <!-- <img src="../images/calculus-bg.jpg" alt="Calculus Background" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" /> -->
+                                <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-md">Advanced</div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="material-symbols-outlined text-primary text-xl">timeline</span>
+                                    <span class="text-xs font-bold text-text-sub-light dark:text-text-sub-dark uppercase tracking-wide">18 Lessons</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-text-main-light dark:text-white mb-3">Calculus & Analysis</h3>
+                                <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-6 leading-relaxed">
+                                    Dive into limits, derivatives, and integrals. Understand rates of change, optimization, and the fundamental theorem of calculus.
+                                </p>
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <a href="../PDF/Methods of Mathematics Applied to Calculus, Probability, and Statistics ( PDFDrive ).pdf" target="_blank" class="w-full py-3 rounded-full bg-primary text-[#122118] text-sm font-bold hover:bg-[#2ec56b] transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-primary/25 flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-base">picture_as_pdf</span>
+                                        Open
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Module Card 5: Statistics & Probability -->
+                        <div class="module-card flex flex-col rounded-2xl overflow-hidden border border-[#e0e7e3] dark:border-[#264532] bg-white dark:bg-[#1b3124] hover:shadow-xl hover:shadow-primary/5 transition-all group h-full" data-level="intermediate">
+                            <!-- ⭐ EDIT IMAGE HERE: Change the src attribute below to update the card background image -->
+                            <div class="h-48 bg-[#f0fdf4] dark:bg-[#16291f] relative overflow-hidden">
+                                <img alt="Data visualization charts and graphs" 
+                                     class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" 
+                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPWgoAmRUc4Cay0kvAzrAClJxV4B0nm8Omu6l3h4YiRPhQzuteV8ukhdQBrUasFYZp66sChpuhjMOf8MOsvs-2WNEQHEAMeeuQlUpF92WWz4W82QAG3e5k30dc045xo5eB4fqfsRQVb3NnM4uSsm1u1QsGLjqlCQccDweTqLNlKiXzCDdXvVoDiqFDDdgoS9ks9Q4GuCNx2_Oi2yby_tkQA4brXfYF2P_-RTnlcoMpgfuWF-_27_432nQS9XBtfnbMjNwaumqD_24"/>
+                                <!-- Alternative: Use local image from images folder -->
+                                <!-- <img src="../images/statistics-bg.jpg" alt="Statistics Background" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" /> -->
+                                <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-md">Intermediate</div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="material-symbols-outlined text-primary text-xl">bar_chart</span>
+                                    <span class="text-xs font-bold text-text-sub-light dark:text-text-sub-dark uppercase tracking-wide">16 Lessons</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-text-main-light dark:text-white mb-3">Statistics & Probability Theory</h3>
+                                <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-6 leading-relaxed">
+                                    Learn to analyze data, understand distributions, and calculate probabilities. Essential for data science and everyday decision-making.
+                                </p>
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <a href="../PDF/Statistics and probability for engineering applications with Microsoft Excel ( PDFDrive ).pdf" target="_blank" class="w-full py-3 rounded-full bg-primary text-[#122118] text-sm font-bold hover:bg-[#2ec56b] transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-primary/25 flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-base">picture_as_pdf</span>
+                                        Open
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Module Card 6: Linear Algebra -->
+                        <div class="module-card flex flex-col rounded-2xl overflow-hidden border border-[#e0e7e3] dark:border-[#264532] bg-white dark:bg-[#1b3124] hover:shadow-xl hover:shadow-primary/5 transition-all group h-full" data-level="advanced">
+                            <!-- ⭐ EDIT IMAGE HERE: Change the src attribute below to update the card background image -->
+                            <div class="h-48 bg-[#f0fdf4] dark:bg-[#16291f] relative overflow-hidden">
+                                <img alt="Matrix and vectors visualization" 
+                                     class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" 
+                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZkICvByP4rJf78iIhHS0oBNlP6I68IQofUWbpOgmZuBkp8pIvWaryB45C28Y1zv6obhLotV-r00RvlTf-bw_Ew-BhrVxULvC5EV7xJrvWG79aA1ILadZWkI_TxQtayYgYzG4T1OP4eW_tD-mV4EeSWO-0mmgc4-CVtfzEujO64ay6gg8YpQ1kBMjSMoXBXPlDWgu-o85HEgVz-MxutMOHjyEF8q5fy0DOjG5DQ5QMTLKxX1cKzFdc1BUaV0rviOwZlVEZvD4v3Ss"/>
+                                <!-- Alternative: Use local image from images folder -->
+                                <!-- <img src="../images/linear-algebra-bg.jpg" alt="Linear Algebra Background" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" /> -->
+                                <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-md">Advanced</div>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="material-symbols-outlined text-primary text-xl">grid_on</span>
+                                    <span class="text-xs font-bold text-text-sub-light dark:text-text-sub-dark uppercase tracking-wide">17 Lessons</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-text-main-light dark:text-white mb-3">Linear Algebra & Matrices</h3>
+                                <p class="text-sm text-text-sub-light dark:text-text-sub-dark mb-6 leading-relaxed">
+                                    Study vectors, matrices, transformations, and eigenvalues. Critical for computer graphics, machine learning, and advanced mathematics.
+                                </p>
+                                <div class="mt-auto flex flex-col gap-2">
+                                    <a href="../PDF/Probability Theory_ A First Course in Probability Theory and Statistics ( PDFDrive ).pdf" target="_blank" class="w-full py-3 rounded-full bg-primary text-[#122118] text-sm font-bold hover:bg-[#2ec56b] transition-all hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-primary/25 flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-base">picture_as_pdf</span>
+                                        Open
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+                
+    <!-- ==================== FOOTER SECTION ==================== -->
+    <footer>
+                    <div class="container">
+                        <div class="profile">
+                            <div class="logo">
+                                <img src="../images/favicon.png" alt="logo" />
+                                <a href="">MathLearn</a>
+                            </div>
+
+                            <!-- Short About -->
+                            <p>
+                                Empowering students to master mathematics through interactive lessons, 
+                                quizzes, and comprehensive learning resources.
+                            </p>
+
+                            <!-- Social Media -->
+                            <div class="social-media-container">
+                                <div class="social-media">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </div>
+                                <div class="social-media">
+                                    <i class="fa-brands fa-youtube"></i>
+                                </div>
+                                <div class="social-media">
+                                    <i class="fa-brands fa-facebook"></i>
+                                </div>
+                                <div class="social-media">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="link-container">
+                            <div class="information">
+                                <h1>Information</h1>
+                                <ul>
+                                    <li>
+                                        <a href="#">Our Company</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">About Us</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Blog</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Shop</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="resource">
+                                <h1>Resources</h1>
+                                <ul>
+                                    <li>
+                                        <a href="#">Support 24/7</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Help Center</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Terms & Condition</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">How-to Instructions</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="navigation">
+                                <h1>Navigation</h1>
+                                <ul>
+                                    <li>
+                                        <a href="index.html">Home</a>
+                                    </li>
+                                    <li>
+                                        <a href="modules.html">Modules</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Quizzes</a>
+                                    </li>
+                                    <li>
+                                        <a href="#">Video Tutorials</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Footer Bottom -->
+                    <div class="footer-bottom">
+                        <div class="footer-bottom-content">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">calculate</span>
+                                <span class="font-bold">MathLearn</span>
+                            </div>
+                            <p>© 2025 MathLearn. Designed for Math Learning.</p>
+                        </div>
+                    </div>
+                </footer>
+
+    <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+    
+    <!-- Link to External JavaScript Files -->
+    <script src="../java/script.js"></script>
+    <script src="../java/modules.js"></script>
+</body>
+</html>

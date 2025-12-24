@@ -1,0 +1,136 @@
+/* ==================== QUIZZES PAGE STYLES ==================== */
+
+/* ========== Filter Buttons ========== */
+.quiz-filter-btn {
+    background: rgba(224, 231, 227, 0.5);
+    color: var(--text-sub-light);
+    border: 2px solid transparent;
+}
+
+.dark .quiz-filter-btn {
+    background: rgba(38, 69, 50, 0.5);
+    color: var(--text-sub-dark);
+}
+
+.quiz-filter-btn:hover {
+    background: rgba(56, 224, 123, 0.15);
+    border-color: rgba(56, 224, 123, 0.3);
+    color: #38e07b;
+}
+
+.quiz-filter-btn.active {
+    background: #38e07b;
+    color: white;
+    border-color: #38e07b;
+}
+
+/* ========== Quiz Cards ========== */
+.quiz-card {
+    cursor: pointer;
+    position: relative;
+    overflow: visible;
+}
+
+.quiz-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(56, 224, 123, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 1rem;
+    pointer-events: none;
+}
+
+.quiz-card:hover::before {
+    opacity: 1;
+}
+
+/* Quiz button hover effect */
+.quiz-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.quiz-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.quiz-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ========== Resource Links ========== */
+.resource-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.resource-link::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(56, 224, 123, 0.1));
+    transition: width 0.4s ease;
+}
+
+.resource-link:hover::after {
+    width: 100%;
+}
+
+/* ========== Animations ========== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.quiz-card {
+    animation: fadeInUp 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+/* Stagger animation for quiz cards */
+.quiz-card:nth-child(1) { animation-delay: 0.1s; }
+.quiz-card:nth-child(2) { animation-delay: 0.2s; }
+.quiz-card:nth-child(3) { animation-delay: 0.3s; }
+.quiz-card:nth-child(4) { animation-delay: 0.4s; }
+.quiz-card:nth-child(5) { animation-delay: 0.5s; }
+.quiz-card:nth-child(6) { animation-delay: 0.6s; }
+.quiz-card:nth-child(7) { animation-delay: 0.7s; }
+.quiz-card:nth-child(8) { animation-delay: 0.8s; }
+.quiz-card:nth-child(9) { animation-delay: 0.9s; }
+
+/* Hide cards with display none for filtering */
+.quiz-card.hidden {
+    display: none;
+}
+
+/* ========== Responsive Adjustments ========== */
+@media (max-width: 768px) {
+    .quiz-filter-btn {
+        font-size: 0.875rem;
+        padding: 0.625rem 1.25rem;
+    }
+}

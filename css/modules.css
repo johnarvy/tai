@@ -1,0 +1,84 @@
+/* ==================== MODULES PAGE SPECIFIC STYLES ==================== */
+
+/* Filter Button Active State */
+.filter-btn {
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active {
+    background: #38e07b;
+    color: #122118;
+    border-color: #38e07b;
+}
+
+.filter-btn:not(.active):hover {
+    border-color: #38e07b;
+    color: #38e07b;
+}
+
+/* Module Card Animations */
+.module-card {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+}
+
+.module-card:nth-child(1) { animation-delay: 0.1s; }
+.module-card:nth-child(2) { animation-delay: 0.2s; }
+.module-card:nth-child(3) { animation-delay: 0.3s; }
+.module-card:nth-child(4) { animation-delay: 0.4s; }
+.module-card:nth-child(5) { animation-delay: 0.5s; }
+.module-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Module Card Hidden State (for filtering) */
+.module-card.hidden {
+    display: none;
+}
+
+/* Progress Bar Animation */
+.module-card .progress-bar {
+    transition: width 0.5s ease;
+}
+
+/* Hover Effects for Module Cards */
+.module-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Breadcrumb Styling */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Responsive Adjustments for Modules Page */
+@media (max-width: 768px) {
+    .filter-btn {
+        font-size: 0.875rem;
+        padding: 0.625rem 1rem;
+    }
+    
+    .module-card {
+        animation-delay: 0s !important;
+    }
+}
+
+/* Dark Mode Specific Adjustments */
+.dark .filter-btn:not(.active) {
+    background: transparent;
+}
+
+.dark .filter-btn:not(.active):hover {
+    background: rgba(56, 224, 123, 0.1);
+}
